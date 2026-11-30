@@ -1,12 +1,4 @@
-// Two React components: a filterable project list and a contact form.
-// Everything else on the page is plain HTML.
 const { useState, useEffect } = React;
-
-// Contact form settings:
-// 1. Make a free form at formspree.io and paste its URL below, or
-// 2. leave FORMSPREE_URL empty and the form opens the visitor's email app.
-const FORMSPREE_URL = ""; // e.g. "https://formspree.io/f/abcdwxyz"
-const EMAIL = "your-email@example.com"; // change to your email
 
 function Projects() {
   const [projects, setProjects] = useState([]);
@@ -14,13 +6,13 @@ function Projects() {
   const [error, setError] = useState(false);
 
   useEffect(() => {
-    fetch("projects.json")
+    fetch("/api/projects")
       .then((r) => r.json())
       .then(setProjects)
       .catch(() => setError(true));
   }, []);
 
-  if (error) return <p className="muted">Projects could not load. Please refresh the page.</p>;
+  if (error) return <p className="muted">Projects could not load. Make sure the Node server is running.</p>;
 
   const types = ["All", ...new Set(projects.map((p) => p.type))];
   const shown = filter === "All" ? projects : projects.filter((p) => p.type === filter);
@@ -56,24 +48,19 @@ function ContactForm() {
 
   async function send(e) {
     e.preventDefault();
-    if (!FORMSPREE_URL) {
-      const body = encodeURIComponent(form.message + "\n\n" + form.name + " (" + form.email + ")");
-      window.location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Portfolio message from " + form.name) + "&body=" + body;
-      setStatus({ state: "ok", text: "Opening your email app…" });
-      return;
-    }
     setStatus({ state: "sending", text: "Sending…" });
     try {
-      const res = await fetch(FORMSPREE_URL, {
+      const res = await fetch("/api/contact", {
         method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
       });
-      if (!res.ok) throw new Error("Message not sent. Please try again.");
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error);
       setForm({ name: "", email: "", message: "" });
       setStatus({ state: "ok", text: "Message sent. Thank you!" });
     } catch (err) {
-      setStatus({ state: "error", text: err.message });
+      setStatus({ state: "error", text: err.message || "Message not sent. Please try again." });
     }
   }
 

@@ -118,7 +118,33 @@ function App() {
       </header>
 
       <main id="top">
-        <section className="hero">
+       <section className="hero">
+          <div className="hero-bg-purple" aria-hidden="true"></div>
+          <div className="hero-stars" aria-hidden="true"></div>
+          <div className="hero-objects" aria-hidden="true">
+            <img
+              className="hero-rocket"
+              src="https://salehriaz.com/404Page/img/rocket.svg"
+              alt=""
+            />
+            <img
+              className="hero-earth"
+              src="https://salehriaz.com/404Page/img/earth.svg"
+              alt=""
+            />
+            <img
+              className="hero-moon"
+              src="https://salehriaz.com/404Page/img/moon.svg"
+              alt=""
+            />
+            <div className="hero-astronaut-wrap">
+              <img
+                src="https://salehriaz.com/404Page/img/astronaut.svg"
+                alt=""
+              />
+            </div>
+          </div>
+
           <div className="hero-inner">
             <p className="eyebrow">{PROFILE.school}</p>
             <h1>Hi, I'm {PROFILE.name}.</h1>

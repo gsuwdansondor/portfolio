@@ -16,8 +16,8 @@
       "Responsive card grid designed for quick scanning and reading lists",
       "Clean state handling for empty searches and active filter states"
     ],
-    "demo": "https://gsuwdansondor.github.io/portfolio/",
-    "repo": "https://github.com/gsuwdansondor/portfolio"
+    "demo": "https://gsuwdansondor.github.io/web-programming/Week%2010/Tasks/Book%20search.html",
+    "repo": "https://github.com/gsuwdansondor/web-programming/blob/main/Week%2010/Tasks/Book%20search.html"
   },
   {
     "id": "memory-match",
@@ -36,7 +36,7 @@
       "Move counter and win detection with one-click game reset",
       "Keyboard-friendly focus states and mobile-ready layout"
     ],
-    "demo": "https://gsuwdansondor.github.io/portfolio/",
-    "repo": "https://github.com/gsuwdansondor/portfolio"
+    "demo": "https://gsuwdansondor.github.io/web-programming/teamproject/index.html",
+    "repo": "https://github.com/gsuwdansondor/web-programming/tree/main/teamproject"
   }
 ]

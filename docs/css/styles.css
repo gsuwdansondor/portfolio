@@ -143,12 +143,50 @@ code {
 .hero {
   position: relative;
   overflow: hidden;
-  min-height: 100vh; 
+  min-height: 100vh;
   display: flex;
   align-items: center;
   padding: 4rem clamp(1rem, 5vw, 3rem);
   color: #fcf6ec;
   background: #070620;
+}
+
+.hero-bg-purple {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: url("https://salehriaz.com/404Page/img/bg_purple.png") repeat-x center;
+  background-size: cover;
+}
+
+.hero-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: url("https://salehriaz.com/404Page/img/overlay_stars.svg") repeat;
+}
+
+.hero-objects {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.hero-earth {
+  position: absolute;
+  bottom: 8%;
+  left: 8%;
+  width: 130px;
+  opacity: 0.85;
+}
+
+.hero-moon {
+  position: absolute;
+  top: 14%;
+  right: 12%;
+  width: 90px;
+  opacity: 0.75;
 }
 
 .hero-astronaut-wrap {
@@ -157,9 +195,11 @@ code {
   left: 0;
   width: 80px;
   z-index: 9999;
-  pointer-events: none; 
+  pointer-events: none;
   will-change: transform;
+  transition: transform 0.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
 .hero-inner {
   max-width: 760px;
   margin: 0 auto;

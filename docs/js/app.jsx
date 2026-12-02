@@ -41,10 +41,17 @@ function App() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const [mousePos, setMousePos] = useState({ x: -100, y: -100 });
+  const [tilt, setTilt] = useState(0);
 
   useEffect(() => {
+    let prevX = window.innerWidth / 2;
     const handleMouseMove = (e) => {
+      const deltaX = e.clientX - prevX;
+      const newTilt = Math.max(-20, Math.min(20, deltaX * 1.2));
+      prevX = e.clientX;
+
       setMousePos({ x: e.clientX, y: e.clientY });
+      setTilt(newTilt);
     };
     window.addEventListener("mousemove", handleMouseMove);
     return () => window.removeEventListener("mousemove", handleMouseMove);
@@ -128,6 +135,21 @@ function App() {
 
       <main id="top">
         <section className="hero">
+          <div className="hero-bg-purple" aria-hidden="true"></div>
+          <div className="hero-stars" aria-hidden="true"></div>
+          <div className="hero-objects" aria-hidden="true">
+            <img
+              className="hero-earth"
+              src="https://salehriaz.com/404Page/img/earth.svg"
+              alt=""
+            />
+            <img
+              className="hero-moon"
+              src="https://salehriaz.com/404Page/img/moon.svg"
+              alt=""
+            />
+          </div>
+
           <div className="hero-inner">
             <p className="eyebrow">{PROFILE.school}</p>
             <h1>Hi, I'm {PROFILE.name}.</h1>
@@ -397,12 +419,10 @@ function App() {
         </div>
       )}
 
-      {/* Floating Astronaut Cursor placed correctly inside the returned fragment */}
       <div
         className="hero-astronaut-wrap"
         style={{
-          transform: `translate3d(${mousePos.x + 15}px, ${mousePos.y + 15}px, 0)`,
-          transition: "transform 0.08s ease-out",
+          transform: `translate3d(${mousePos.x + 15}px, ${mousePos.y + 15}px, 0) rotate(${tilt}deg)`,
         }}
       >
         <img

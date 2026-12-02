@@ -40,6 +40,15 @@ function App() {
   const [activeProject, setActiveProject] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
+  const [mousePos, setMousePos] = useState({ x: -100, y: -100 });
+
+  useEffect(() => {
+    const handleMouseMove = (e) => {
+      setMousePos({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener("mousemove", handleMouseMove);
+    return () => window.removeEventListener("mousemove", handleMouseMove);
+  }, []);
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
@@ -118,33 +127,7 @@ function App() {
       </header>
 
       <main id="top">
-       <section className="hero">
-          <div className="hero-bg-purple" aria-hidden="true"></div>
-          <div className="hero-stars" aria-hidden="true"></div>
-          <div className="hero-objects" aria-hidden="true">
-            <img
-              className="hero-rocket"
-              src="https://salehriaz.com/404Page/img/rocket.svg"
-              alt=""
-            />
-            <img
-              className="hero-earth"
-              src="https://salehriaz.com/404Page/img/earth.svg"
-              alt=""
-            />
-            <img
-              className="hero-moon"
-              src="https://salehriaz.com/404Page/img/moon.svg"
-              alt=""
-            />
-            <div className="hero-astronaut-wrap">
-              <img
-                src="https://salehriaz.com/404Page/img/astronaut.svg"
-                alt=""
-              />
-            </div>
-          </div>
-
+        <section className="hero">
           <div className="hero-inner">
             <p className="eyebrow">{PROFILE.school}</p>
             <h1>Hi, I'm {PROFILE.name}.</h1>
@@ -413,6 +396,21 @@ function App() {
           </div>
         </div>
       )}
+
+      {/* Floating Astronaut Cursor placed correctly inside the returned fragment */}
+      <div
+        className="hero-astronaut-wrap"
+        style={{
+          transform: `translate3d(${mousePos.x + 15}px, ${mousePos.y + 15}px, 0)`,
+          transition: "transform 0.08s ease-out",
+        }}
+      >
+        <img
+          src="https://salehriaz.com/404Page/img/astronaut.svg"
+          alt="Floating Astronaut Cursor"
+          style={{ width: "100%", height: "auto" }}
+        />
+      </div>
     </>
   );
 }
